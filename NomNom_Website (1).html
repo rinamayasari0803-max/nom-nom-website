@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NomNom.id — Marketplace F&B Lokal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#E24B4A;
+  --red-dark:#A32D2D;
+  --red-light:#FCEBEB;
+  --cream:#FFF8F3;
+  --gold:#BA7517;
+  --green:#3B6D11;
+  --ink:#241B1A;
+  --ink-soft:#7A6B68;
+  --line:#F0DCD5;
+  --white:#FFFFFF;
+  --shadow: 0 8px 24px rgba(162,45,45,.10);
+  --radius: 18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:'Fraunces',serif}
+button{font-family:inherit;border:none;cursor:pointer;background:none}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ====== APP FRAME (mimics phone/app container) ====== */
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--cream);position:relative;box-shadow:0 0 60px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;animation:fadeIn .35s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ====== TOP STATUS / HEADER ====== */
+.topbar{background:var(--red);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
+.topbar .back{font-size:20px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.15)}
+.topbar .ttl{font-size:16px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;flex:1}
+.topbar .cart-btn{position:relative;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.cart-dot{position:absolute;top:-2px;right:-2px;background:#fff;color:var(--red);font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+
+/* ====== HOME ====== */
+.hero-home{background:linear-gradient(160deg,var(--red) 0%,var(--red-dark) 100%);padding:22px 20px 28px;color:#fff;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero-home::after{content:'';position:absolute;width:160px;height:160px;background:rgba(255,255,255,.08);border-radius:50%;top:-60px;right:-40px}
+.greet-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.greet-row .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;font-family:'Fraunces',serif}
+.greet-row .logo span{font-size:20px}
+.loc-pill{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:20px;font-size:11px}
+.hero-title{font-size:23px;font-weight:600;line-height:1.35;margin-bottom:16px;position:relative;z-index:1}
+.search-bar{background:#fff;border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:10px;color:var(--ink-soft);font-size:13.5px;position:relative;z-index:1}
+
+.section{padding:20px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.section-head h3{font-size:16px;font-weight:600;color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif}
+.section-head .see-all{font-size:11.5px;color:var(--red);font-weight:600}
+
+.cats-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cats-row::-webkit-scrollbar{display:none}
+.cat-chip{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:62px}
+.cat-chip .ico{width:54px;height:54px;border-radius:16px;background:var(--red-light);display:flex;align-items:center;justify-content:center;font-size:24px;transition:.15s}
+.cat-chip.active .ico{background:var(--red);box-shadow:var(--shadow)}
+.cat-chip span{font-size:10.5px;font-weight:600;color:var(--ink-soft)}
+.cat-chip.active span{color:var(--red)}
+
+.promo-banner{margin:0 20px 6px;background:linear-gradient(120deg,var(--gold) 0%,#D8941E 100%);border-radius:16px;padding:14px 16px;color:#fff;display:flex;align-items:center;justify-content:space-between}
+.promo-banner .t{font-size:13px;font-weight:700}
+.promo-banner .s{font-size:10.5px;opacity:.9}
+
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.prod-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(162,45,45,.06);border:1px solid var(--line)}
+.prod-img{height:96px;display:flex;align-items:center;justify-content:center;font-size:42px;background:var(--red-light);position:relative}
+.prod-badge{position:absolute;top:7px;left:7px;font-size:9px;font-weight:700;padding:3px 8px;border-radius:8px;color:#fff}
+.prod-badge.hot{background:var(--red)}
+.prod-badge.new{background:var(--green)}
+.prod-badge.sale{background:var(--gold)}
+.prod-info{padding:10px 11px 12px}
+.prod-name{font-size:12.5px;font-weight:600;margin-bottom:3px;line-height:1.3}
+.prod-seller{font-size:10px;color:var(--ink-soft);margin-bottom:6px}
+.prod-bottom{display:flex;align-items:center;justify-content:space-between}
+.prod-price{font-size:13px;font-weight:700;color:var(--red)}
+.add-btn{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+
+/* bottom nav */
+.bottom-nav{display:flex;background:#fff;border-top:1px solid var(--line);padding:10px 8px 14px;position:sticky;bottom:0;z-index:20}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--ink-soft);font-weight:600}
+.nav-item .ico{font-size:19px}
+.nav-item.active{color:var(--red)}
+
+/* ====== DETAIL ====== */
+.detail-img-big{height:230px;background:var(--red-light);display:flex;align-items:center;justify-content:center;font-size:96px;position:relative}
+.detail-body{padding:20px;flex:1}
+.detail-name{font-size:21px;font-weight:600;margin-bottom:4px}
+.detail-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.detail-price{font-size:21px;font-weight:700;color:var(--red)}
+.detail-rating{font-size:12px;color:var(--ink-soft);background:var(--red-light);padding:4px 10px;border-radius:10px}
+.seller-card{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.seller-avatar{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.seller-card .name{font-size:13.5px;font-weight:600}
+.seller-card .loc{font-size:11px;color:var(--ink-soft)}
+.detail-desc{font-size:13px;color:var(--ink-soft);line-height:1.75;margin-bottom:18px}
+.qty-section{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.qty-section .lbl{font-size:13.5px;font-weight:600}
+.qty-ctrl{display:flex;align-items:center;gap:14px;background:var(--red-light);border-radius:30px;padding:6px 8px}
+.qty-btn{width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:var(--red)}
+.qty-num{font-size:14px;font-weight:700;min-width:18px;text-align:center}
+.sticky-bottom{position:sticky;bottom:0;background:#fff;padding:14px 20px 18px;border-top:1px solid var(--line);display:flex;gap:10px}
+.btn-outline{flex:1;border:1.6px solid var(--red);color:var(--red);border-radius:14px;padding:14px;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-fill{flex:1.4;background:var(--red);color:#fff;border-radius:14px;padding:14px;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* ====== CART ====== */
+.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-item .img{width:60px;height:60px;border-radius:12px;background:var(--red-light);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.cart-item .info{flex:1}
+.cart-item .name{font-size:13px;font-weight:600;margin-bottom:2px}
+.cart-item .seller{font-size:10.5px;color:var(--ink-soft);margin-bottom:8px}
+.cart-item .row{display:flex;align-items:center;justify-content:space-between}
+.cart-item .price{font-size:13px;font-weight:700;color:var(--red)}
+.mini-qty{display:flex;align-items:center;gap:10px;background:var(--red-light);border-radius:20px;padding:3px 5px}
+.mini-qty .b{width:22px;height:22px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--red)}
+.mini-qty .n{font-size:12px;font-weight:700;min-width:14px;text-align:center}
+.empty-cart{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center;color:var(--ink-soft)}
+.empty-cart .ico{font-size:54px;margin-bottom:14px}
+.summary-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 20px}
+.summary-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);margin-bottom:9px}
+.summary-row.total{color:var(--ink);font-weight:700;font-size:14.5px;border-top:1px solid var(--line);padding-top:11px;margin-top:5px;margin-bottom:0}
+.summary-row.total .v{color:var(--red)}
+.voucher-row{display:flex;align-items:center;gap:8px;background:var(--red-light);border-radius:12px;padding:10px 13px;margin:0 20px 14px;font-size:12px;color:var(--red-dark);font-weight:600}
+
+/* ====== CHECKOUT / PAYMENT ====== */
+.addr-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+.addr-card .ico{font-size:18px;margin-top:1px}
+.addr-card .lbl{font-size:13px;font-weight:700;margin-bottom:3px}
+.addr-card .txt{font-size:12px;color:var(--ink-soft);line-height:1.5}
+.pay-option{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;transition:.15s}
+.pay-option.selected{border-color:var(--red);background:var(--red-light)}
+.pay-option .pico{width:38px;height:38px;border-radius:10px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.pay-option .pinfo{flex:1}
+.pay-option .pname{font-size:13px;font-weight:700;margin-bottom:1px}
+.pay-option .pdesc{font-size:10.5px;color:var(--ink-soft)}
+.pay-option .radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;position:relative}
+.pay-option.selected .radio{border-color:var(--red)}
+.pay-option.selected .radio::after{content:'';position:absolute;width:10px;height:10px;background:var(--red);border-radius:50%;top:3px;left:3px}
+.pay-group-label{font-size:11.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px;margin:18px 0 10px}
+
+/* ====== SUCCESS ====== */
+.success-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center}
+.success-icon{width:90px;height:90px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:22px;animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.success-screen h2{font-size:22px;margin-bottom:8px}
+.success-screen p{font-size:13px;color:var(--ink-soft);margin-bottom:26px;line-height:1.6}
+.order-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;width:100%;text-align:left;margin-bottom:26px}
+.order-box .r{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:8px}
+.order-box .r:last-child{margin-bottom:0;padding-top:8px;border-top:1px solid var(--line);font-weight:700}
+.order-box .r span:first-child{color:var(--ink-soft)}
+
+/* misc */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 22px;border-radius:30px;font-size:12.5px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1}
+.coach{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--ink);color:#fff;font-size:11.5px;padding:9px 16px;border-radius:30px;z-index:998;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;max-width:88%}
+.coach .x{cursor:pointer;opacity:.6;font-size:13px}
+
+::-webkit-scrollbar{display:none}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ================= HOME ================= -->
+  <div class="screen active" id="screen-home">
+    <div class="hero-home">
+      <div class="greet-row">
+        <div class="logo"><span>🍴</span> NomNom.id</div>
+        <div class="loc-pill">📍 Pekanbaru</div>
+      </div>
+      <div class="hero-title">Lapar apa hari ini?<br>Kami antar dalam 60 menit.</div>
+      <div class="search-bar" onclick="toast('Fitur pencarian — demo')">
+        🔍 Cari makanan, minuman, toko...
+      </div>
+    </div>
+
+    <div class="section" style="padding-bottom:0">
+      <div class="section-head"><h3>Kategori</h3></div>
+      <div class="cats-row" id="cats-row"></div>
+    </div>
+
+    <div style="height:16px"></div>
+    <div class="promo-banner">
+      <div><div class="t">🏷️ Flash Sale Jumat</div><div class="s">Diskon 20% semua produk, 11.00–13.00</div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h3>Produk unggulan</h3><span class="see-all">Lihat semua</span></div>
+      <div class="prod-grid" id="prod-grid"></div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+
+  <!-- ================= DETAIL ================= -->
+  <div class="screen" id="screen-detail">
+    <div class="topbar" style="background:transparent;position:absolute;width:100%;z-index:5">
+      <div class="back" onclick="goHome()" style="background:rgba(255,255,255,.85);color:var(--ink)">←</div>
+      <div class="ttl"></div>
+      <div class="cart-btn" onclick="showScreen('cart')" style="background:rgba(255,255,255,.85);color:var(--ink);border-radius:50%">🛒<span class="cart-dot" id="cart-dot-detail">0</span></div>
+    </div>
+    <div class="detail-img-big" id="d-img"></div>
+    <div class="detail-body">
+      <div class="detail-name" id="d-name"></div>
+      <div class="detail-row">
+        <div class="detail-price" id="d-price"></div>
+        <div class="detail-rating" id="d-rating"></div>
+      </div>
+      <div class="seller-card">
+        <div class="seller-avatar" id="d-avatar"></div>
+        <div>
+          <div class="name" id="d-seller"></div>
+          <div class="loc" id="d-loc"></div>
+        </div>
+      </div>
+      <div class="detail-desc" id="d-desc"></div>
+      <div class="qty-section">
+        <div class="lbl">Jumlah</div>
+        <div class="qty-ctrl">
+          <div class="qty-btn" onclick="changeDetailQty(-1)">−</div>
+          <div class="qty-num" id="d-qty">1</div>
+          <div class="qty-btn" onclick="changeDetailQty(1)">+</div>
+        </div>
+      </div>
+    </div>
+    <div class="sticky-bottom">
+      <button class="btn-outline" onclick="addToCart(true)">🛒 Keranjang</button>
+      <button class="btn-fill" onclick="buyNow()">Beli Sekarang →</button>
+    </div>
+  </div>
+
+  <!-- ================= CART ================= -->
+  <div class="screen" id="screen-cart">
+    <div class="topbar">
+      <div class="back" onclick="goHome()">←</div>
+      <div class="ttl">Keranjang Saya</div>
+      <div style="width:30px"></div>
+    </div>
+    <div id="cart-body" style="flex:1;display:flex;flex-direction:column"></div>
+  </div>
+
+  <!-- ================= CHECKOUT ================= -->
+  <div class="screen" id="screen-checkout">
+    <div class="topbar">
+      <div class="back" onclick="showScreen('cart')">←</div>
+      <div class="ttl">Checkout</div>
+      <div style="width:30px"></div>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:18px 20px 0">
+
+      <div class="addr-card">
+        <div class="ico">📍</div>
+        <div>
+          <div class="lbl">Alamat Pengiriman</div>
+          <div class="txt">Jl. Sudirman No. 45, Pekanbaru Kota, Riau — Rumah (default)</div>
+        </div>
+      </div>
+
+      <div class="pay-group-label">Pilih metode pembayaran</div>
+      <div id="pay-options"></div>
+
+      <div style="height:6px"></div>
+    </div>
+
+    <div class="summary-box" style="margin:12px 20px 0">
+      <div class="summary-row"><span>Subtotal</span><span id="co-subtotal"></span></div>
+      <div class="summary-row"><span>Ongkos kirim</span><span id="co-ongkir"></span></div>
+      <div class="summary-row"><span>Biaya layanan</span><span>Rp 2.000</span></div>
+      <div class="summary-row total"><span>Total Bayar</span><span class="v" id="co-total"></span></div>
+    </div>
+
+    <div class="sticky-bottom" style="padding-top:14px">
+      <button class="btn-fill" style="flex:1" id="pay-btn" onclick="processPayment()">Bayar Sekarang →</button>
+    </div>
+  </div>
+
+  <!-- ================= SUCCESS ================= -->
+  <div class="screen" id="screen-success">
+    <div class="success-screen">
+      <div class="success-icon">✓</div>
+      <h2>Pesanan Berhasil!</h2>
+      <p>Pesananmu sedang diproses oleh penjual.<br>Kamu akan menerima notifikasi saat pesanan dikirim.</p>
+      <div class="order-box">
+        <div class="r"><span>No. Pesanan</span><span id="s-orderid">#NM-48213</span></div>
+        <div class="r"><span>Metode Bayar</span><span id="s-method">—</span></div>
+        <div class="r"><span>Estimasi Tiba</span><span>45–60 menit</span></div>
+        <div class="r"><span>Total Dibayar</span><span id="s-total">Rp 0</span></div>
+      </div>
+      <button class="btn-fill" style="width:100%" onclick="resetAndGoHome()">Kembali ke Beranda</button>
+    </div>
+  </div>
+
+  <!-- ================= BOTTOM NAV ================= -->
+  <div class="bottom-nav" id="bottom-nav">
+    <div class="nav-item active" data-tab="home" onclick="navTab('home')"><span class="ico">🏠</span>Beranda</div>
+    <div class="nav-item" data-tab="orders" onclick="navTab('orders')"><span class="ico">📦</span>Pesanan</div>
+    <div class="nav-item" data-tab="cart" onclick="navTab('cart')"><span class="ico">🛒</span>Keranjang<span id="cart-dot-nav" style="display:none"></span></div>
+    <div class="nav-item" data-tab="profile" onclick="navTab('profile')"><span class="ico">👤</span>Profil</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="coach" id="coach" style="display:none">
+    <span id="coach-text"></span>
+    <span class="x" onclick="hideCoach()">✕</span>
+  </div>
+
+</div>
+
+<script>
+/* ============ DATA ============ */
+const products = [
+  {id:0,emoji:"🍱",name:"Nasi Goreng Spesial",seller:"Dapur Ibu Sari",loc:"Pekanbaru Kota · 1.2 km",price:25000,rating:"4.9",reviews:312,badge:"hot",cat:"makanan",desc:"Nasi goreng dengan bumbu rahasia turun-temurun. Disajikan dengan telur mata sapi, kerupuk, dan acar segar. Porsi besar, rasa tidak mengecewakan!"},
+  {id:1,emoji:"🧋",name:"Boba Brown Sugar",seller:"Minuman Segar Jaya",loc:"Sukajadi · 2.4 km",price:18000,rating:"4.8",reviews:198,badge:"new",cat:"minuman",desc:"Boba premium dengan gula aren asli. Tersedia pilihan susu oat, susu segar, atau tea hijau. Topping bisa dikustom sesuai selera."},
+  {id:2,emoji:"🍪",name:"Cookies Almond Crispy",seller:"Kue Mama Tata",loc:"Tampan · 3.1 km",price:35000,rating:"4.7",reviews:89,badge:"sale",cat:"snack",desc:"Cookies renyah dengan taburan almond panggang pilihan. Cocok untuk oleh-oleh atau camilan keluarga. Isi 10 pcs per toples."},
+  {id:3,emoji:"🥟",name:"Dimsum Homemade",seller:"Dapur Lily",loc:"Marpoyan · 1.8 km",price:35000,rating:"4.9",reviews:241,badge:"hot",cat:"makanan",desc:"Dimsum isi daging ayam, udang, dan sayuran segar. Dikukus fresh, tanpa pengawet. Isi 6 pcs per kotak. Tersedia saus spesial."},
+  {id:4,emoji:"🧊",name:"Martabak Frozen",seller:"Martabak Bang Ucok",loc:"Senapelan · 4.0 km",price:45000,rating:"4.6",reviews:133,badge:"new",cat:"frozen",desc:"Martabak telur dan keju siap simpan di freezer. Tahan 1 bulan. Cara masak mudah: goreng 10 menit langsung sajikan. Isi 2 pcs."},
+  {id:5,emoji:"🍹",name:"Es Teler Spesial",seller:"Warung Es Nona",loc:"Bukit Raya · 2.0 km",price:15000,rating:"4.8",reviews:276,badge:"hot",cat:"minuman",desc:"Es teler dengan isi alpukat, kelapa muda, nangka, dan cincau. Santan segar dimasak sendiri setiap hari. Minuman andalan di hari panas!"},
+];
+const categories = [
+  {key:"all",emoji:"🍽️",name:"Semua"},
+  {key:"makanan",emoji:"🍱",name:"Makanan"},
+  {key:"minuman",emoji:"🧋",name:"Minuman"},
+  {key:"snack",emoji:"🍪",name:"Snack"},
+  {key:"frozen",emoji:"🧊",name:"Frozen"},
+];
+const paymentMethods = [
+  {group:"E-Wallet", items:[
+    {id:"gopay",icon:"💚",name:"GoPay",desc:"Saldo: Rp 150.000"},
+    {id:"ovo",icon:"💜",name:"OVO",desc:"Saldo: Rp 80.000"},
+    {id:"dana",icon:"💙",name:"DANA",desc:"Saldo: Rp 45.000"},
+  ]},
+  {group:"Transfer Bank", items:[
+    {id:"bca",icon:"🏦",name:"Transfer BCA",desc:"Virtual Account otomatis"},
+    {id:"mandiri",icon:"🏦",name:"Transfer Mandiri",desc:"Virtual Account otomatis"},
+  ]},
+  {group:"Lainnya", items:[
+    {id:"cod",icon:"💵",name:"Bayar di Tempat (COD)",desc:"Bayar tunai saat pesanan tiba"},
+  ]},
+];
+
+let cart = {}; // id -> qty
+let currentProduct = null;
+let detailQty = 1;
+let selectedPayment = "gopay";
+const ONGKIR = 8000;
+
+/* ============ RENDER HOME ============ */
+function renderCats(activeKey="all"){
+  const row = document.getElementById('cats-row');
+  row.innerHTML = categories.map(c => `
+    <div class="cat-chip ${c.key===activeKey?'active':''}" onclick="filterCat('${c.key}')">
+      <div class="ico">${c.emoji}</div>
+      <span>${c.name}</span>
+    </div>`).join('');
+}
+function renderProducts(list){
+  const g = document.getElementById('prod-grid');
+  g.innerHTML = list.map(p => `
+    <div class="prod-card" onclick="openDetail(${p.id})">
+      <div class="prod-img">
+        ${p.emoji}
+        ${p.badge==='hot' ? '<span class="prod-badge hot">Terlaris</span>' : p.badge==='new' ? '<span class="prod-badge new">Baru</span>' : '<span class="prod-badge sale">Promo</span>'}
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-seller">${p.seller} · ⭐ ${p.rating}</div>
+        <div class="prod-bottom">
+          <div class="prod-price">${fmt(p.price)}</div>
+          <div class="add-btn" onclick="event.stopPropagation(); quickAdd(${p.id})">+</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function filterCat(key){
+  renderCats(key);
+  renderProducts(key==='all' ? products : products.filter(p=>p.cat===key));
+}
+function fmt(n){ return 'Rp ' + n.toLocaleString('id-ID'); }
+
+/* ============ NAVIGATION ============ */
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  document.getElementById('app').scrollTop = 0;
+}
+function goHome(){ showScreen('home'); navTab('home'); }
+function navTab(tab){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.tab===tab));
+  if(tab==='home') showScreen('home');
+  else if(tab==='cart') { renderCart(); showScreen('cart'); }
+  else if(tab==='orders') toast('Belum ada riwayat pesanan');
+  else if(tab==='profile') toast('Fitur profil — demo');
+}
+
+/* ============ DETAIL ============ */
+function openDetail(id){
+  currentProduct = products[id];
+  detailQty = 1;
+  const p = currentProduct;
+  document.getElementById('d-img').textContent = p.emoji;
+  document.getElementById('d-name').textContent = p.name;
+  document.getElementById('d-price').textContent = fmt(p.price);
+  document.getElementById('d-rating').textContent = '⭐ ' + p.rating + ' (' + p.reviews + ' ulasan)';
+  document.getElementById('d-seller').textContent = p.seller;
+  document.getElementById('d-loc').textContent = '📍 ' + p.loc;
+  document.getElementById('d-desc').textContent = p.desc;
+  document.getElementById('d-avatar').textContent = p.seller.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('d-qty').textContent = '1';
+  showScreen('detail');
+}
+function changeDetailQty(d){
+  detailQty = Math.max(1, detailQty + d);
+  document.getElementById('d-qty').textContent = detailQty;
+}
+function quickAdd(id){
+  cart[id] = (cart[id]||0) + 1;
+  updateCartDots();
+  toast('Ditambahkan ke keranjang 🛒');
+}
+function addToCart(showMsg){
+  cart[currentProduct.id] = (cart[currentProduct.id]||0) + detailQty;
+  updateCartDots();
+  if(showMsg){ toast('Ditambahkan ke keranjang 🛒'); }
+}
+function buyNow(){
+  addToCart(false);
+  renderCart();
+  showScreen('cart');
+}
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function updateCartDots(){
+  const n = cartCount();
+  document.getElementById('cart-dot-detail').textContent = n;
+  const navDot = document.getElementById('cart-dot-nav');
+  navDot.style.display = n>0 ? 'inline-flex' : 'none';
+}
+
+/* ============ CART ============ */
+function renderCart(){
+  const body = document.getElementById('cart-body');
+  const ids = Object.keys(cart).filter(id=>cart[id]>0);
+  if(ids.length===0){
+    body.innerHTML = `<div class="empty-cart"><div class="ico">🛒</div><div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:6px">Keranjang kosong</div><div style="font-size:12.5px">Yuk pilih makanan favoritmu dulu!</div></div>`;
+    return;
+  }
+  let subtotal = 0;
+  let itemsHtml = ids.map(id=>{
+    const p = products[id];
+    const qty = cart[id];
+    subtotal += p.price * qty;
+    return `
+    <div class="cart-item">
+      <div class="img">${p.emoji}</div>
+      <div class="info">
+        <div class="name">${p.name}</div>
+        <div class="seller">${p.seller}</div>
+        <div class="row">
+          <div class="price">${fmt(p.price)}</div>
+          <div class="mini-qty">
+            <div class="b" onclick="cartChangeQty(${id},-1)">−</div>
+            <div class="n">${qty}</div>
+            <div class="b" onclick="cartChangeQty(${id},1)">+</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div style="padding:6px 20px;flex:1;overflow-y:auto">${itemsHtml}</div>
+    <div class="summary-box">
+      <div class="summary-row"><span>Subtotal (${cartCount()} item)</span><span>${fmt(subtotal)}</span></div>
+      <div class="summary-row"><span>Ongkos kirim</span><span>${fmt(ONGKIR)}</span></div>
+      <div class="summary-row total"><span>Total</span><span class="v">${fmt(subtotal+ONGKIR)}</span></div>
+    </div>
+    <div class="sticky-bottom" style="padding-top:14px">
+      <button class="btn-fill" style="flex:1" onclick="goCheckout()">Lanjut ke Checkout →</button>
+    </div>`;
+}
+function cartChangeQty(id, d){
+  cart[id] = (cart[id]||0) + d;
+  if(cart[id]<=0) delete cart[id];
+  updateCartDots();
+  renderCart();
+}
+
+/* ============ CHECKOUT / PAYMENT ============ */
+function renderPayOptions(){
+  const wrap = document.getElementById('pay-options');
+  wrap.innerHTML = paymentMethods.map(group => `
+    <div class="pay-group-label" style="margin-top:14px">${group.group}</div>
+    ${group.items.map(item => `
+      <div class="pay-option ${selectedPayment===item.id?'selected':''}" onclick="selectPayment('${item.id}')">
+        <div class="pico">${item.icon}</div>
+        <div class="pinfo">
+          <div class="pname">${item.name}</div>
+          <div class="pdesc">${item.desc}</div>
+        </div>
+        <div class="radio"></div>
+      </div>
+    `).join('')}
+  `).join('');
+}
+function selectPayment(id){
+  selectedPayment = id;
+  renderPayOptions();
+}
+function getCartTotals(){
+  let subtotal = 0;
+  Object.keys(cart).forEach(id=>{ subtotal += products[id].price * cart[id]; });
+  return { subtotal, ongkir: ONGKIR, layanan: 2000, total: subtotal + ONGKIR + 2000 };
+}
+function goCheckout(){
+  if(cartCount()===0){ toast('Keranjang masih kosong'); return; }
+  const t = getCartTotals();
+  document.getElementById('co-subtotal').textContent = fmt(t.subtotal);
+  document.getElementById('co-ongkir').textContent = fmt(t.ongkir);
+  document.getElementById('co-total').textContent = fmt(t.total);
+  renderPayOptions();
+  showScreen('checkout');
+}
+function processPayment(){
+  const btn = document.getElementById('pay-btn');
+  btn.textContent = 'Memproses...';
+  setTimeout(()=>{
+    const t = getCartTotals();
+    const methodName = paymentMethods.flatMap(g=>g.items).find(i=>i.id===selectedPayment).name;
+    document.getElementById('s-method').textContent = methodName;
+    document.getElementById('s-total').textContent = fmt(t.total);
+    document.getElementById('s-orderid').textContent = '#NM-' + Math.floor(10000+Math.random()*89999);
+    showScreen('success');
+    btn.textContent = 'Bayar Sekarang →';
+  }, 900);
+}
+function resetAndGoHome(){
+  cart = {};
+  updateCartDots();
+  goHome();
+}
+
+/* ============ TOAST / COACH ============ */
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+function hideCoach(){ document.getElementById('coach').style.display='none'; }
+
+/* ============ INIT ============ */
+renderCats();
+renderProducts(products);
+updateCartDots();
+</script>
+</body>
+</html>
